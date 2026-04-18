@@ -1,0 +1,50 @@
+{
+  "thresholds": {
+    "amount_high": 10000,
+    "amount_very_high": 50000,
+    "spend_anomaly_multiplier": 5,
+    "new_account_days": 30,
+    "unusual_hour_start": 0,
+    "unusual_hour_end": 5,
+    "max_score": 100,
+    "risky_merchants": ["crypto", "casino", "gambling", "wire transfer", "forex", "offshore"]
+  },
+  "rules": [
+    {
+      "rule_id": "R001",
+      "flag": "HIGH_AMOUNT",
+      "points": 30,
+      "description": "Amount over $10k"
+    },
+    {
+      "rule_id": "R002",
+      "flag": "VERY_HIGH_AMOUNT",
+      "points": 20,
+      "description": "Amount over $50k — stacks on top of R001"
+    },
+    {
+      "rule_id": "R003",
+      "flag": "HIGH_RISK_MERCHANT",
+      "points": 25,
+      "description": "Merchant name contains a high-risk keyword"
+    },
+    {
+      "rule_id": "R004",
+      "flag": "UNUSUAL_HOUR",
+      "points": 15,
+      "description": "Transaction between midnight and 5am"
+    },
+    {
+      "rule_id": "R005",
+      "flag": "NEW_ACCOUNT",
+      "points": 20,
+      "description": "Account is less than 30 days old"
+    },
+    {
+      "rule_id": "R006",
+      "flag": "SPEND_ANOMALY",
+      "points": 20,
+      "description": "Amount is more than 5x the account monthly average"
+    }
+  ]
+}
